@@ -1,0 +1,31 @@
+name: 'Build and Push Docker Image'
+description: 'A GitHub Action to build and push Docker images.'
+inputs:
+  context:
+    description: context
+    required: true
+  file:
+    description: 'file'
+    required: true
+  push:
+    description: 'push'
+    required: false
+    default: 'false'
+  tags:
+    description: 'tags'
+    required: true
+
+runs:
+  using: composite
+  
+  steps:
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    - name: Build and push Docker image with scan
+      uses: docker/build-push-action@v4
+      with:
+        context: ${{ inputs.context }}
+        file: ${{ inputs.file }}
+        push: ${{ inputs.push }}
+        tags: ${{ inputs.tags }}
+        load: true
